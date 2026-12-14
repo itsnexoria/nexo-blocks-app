@@ -46,7 +46,8 @@
     "linux": {
       "target": "AppImage",
       "icon": "build/icon.png",
-      "category": "Development"
+      "category": "Development",
+      "maintainer": "Nexoria <support@nexorealm.org>"
     },
     "asarUnpack": [
       "lua-host.js",
