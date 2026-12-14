@@ -1,0 +1,62 @@
+{
+  "name": "nexo-blocks",
+  "productName": "Nexo Blocks",
+  "version": "4.8.0",
+  "description": "Drag-and-drop block coding for Python, Lua, JavaScript, Ruby, PHP and HTML/CSS/JS",
+  "main": "main.js",
+  "author": "Nexo",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.nexo.blocks",
+    "productName": "Nexo Blocks",
+    "files": [
+      "main.js",
+      "preload.js",
+      "runner.js",
+      "lua-host.js",
+      "py-host.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "category": "public.app-category.developer-tools"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Development"
+    },
+    "asarUnpack": [
+      "lua-host.js",
+      "py-host.js",
+      "node_modules/pyodide/**",
+      "node_modules/fengari/**"
+    ]
+  },
+  "dependencies": {
+    "fengari": "^0.1.4",
+    "pyodide": "314.0.7"
+  }
+}
